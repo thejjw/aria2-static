@@ -1,0 +1,14 @@
+--- a/src/Platform.cc
++++ b/src/Platform.cc
+@@ -122,7 +122,10 @@
+   // RC4 is in the legacy provider.
+   legacy_provider_ = OSSL_PROVIDER_load(nullptr, "legacy");
+   if (!legacy_provider_) {
+-    throw DL_ABORT_EX("OSSL_PROVIDER_load 'legacy' failed.");
++    // Static OpenSSL builds may omit the loadable legacy provider module.
++    // RC4-based BitTorrent MSE is then unavailable, but HTTPS, SFTP, and
++    // the default provider still work. Keep going instead of exiting.
++    ERR_clear_error();
+   }
+ 
+   default_provider_ = OSSL_PROVIDER_load(nullptr, "default");

@@ -1,0 +1,7 @@
+SQLite is in the public domain.
+
+The author disclaims copyright to this source code. In place of a legal
+notice, a brief notice is included. See https://www.sqlite.org/copyright.html
+for the authoritative statement.
+
+The source code for SQLite is in the public domain.
